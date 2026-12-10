@@ -1,5 +1,6 @@
 import cors from 'cors'
 import express, { type Express, type Request, type Response } from 'express'
+import path from 'node:path'
 import { createServer } from 'node:http'
 import { Server } from 'socket.io'
 import sampleQuestions from '../data/questions.json' with { type: 'json' }
@@ -334,12 +335,18 @@ app.get('/api/rooms/:code/results/:participantId', async (req: Request, res: Res
   }
 })
 
-app.get('/', (_req: Request, res: Response) => {
-  res.send('Room quiz API is running')
+const clientDist = path.resolve(process.cwd(), '../client/dist')
+app.use(express.static(clientDist))
+app.use((req: Request, res: Response, next) => {
+  if (req.method === 'GET' && !req.path.startsWith('/api/') && !req.path.startsWith('/socket.io/')) {
+    res.sendFile(path.join(clientDist, 'index.html'))
+    return
+  }
+  next()
 })
 
-httpServer.listen(port, () => {
-  console.log(`Room quiz API listening on http://localhost:${port}`)
+httpServer.listen(Number(port), '0.0.0.0', () => {
+  console.log(`Room quiz API listening on port ${port}`)
 })
 
 const getRouteCode = (req: Request) => String(req.params.code ?? '').toUpperCase()

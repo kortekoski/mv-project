@@ -2,7 +2,7 @@ import { DataTypes, Sequelize } from 'sequelize'
 
 export const sequelize = new Sequelize({
   dialect: 'sqlite',
-  storage: '../data/database.sqlite',
+  storage: process.env.DATABASE_PATH ?? '../data/database.sqlite',
   logging: false,
 })
 

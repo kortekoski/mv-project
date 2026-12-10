@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { io } from 'socket.io-client'
 import './App.css'
 
-const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '')
+const API_URL = (import.meta.env.VITE_API_URL ?? window.location.origin).replace(/\/$/, '')
 
 const getParticipantId = () => {
   const existing = localStorage.getItem('participantId')

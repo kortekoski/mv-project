@@ -1,0 +1,19 @@
+app = "mv-project"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3001"
+  DATABASE_PATH = "/app/data/database.sqlite"
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  auto_start_machines = true
+  auto_stop_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
