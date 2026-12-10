@@ -14,7 +14,7 @@ const port = process.env.PORT || 3001
 app.use(cors())
 app.use(express.json())
 
-await sequelize.sync({ alter: true })
+await sequelize.sync()
 
 if (await Question.count() === 0) {
   await Question.bulkCreate(sampleQuestions.map(question => ({ text: question.text, choices: question.choices })))
@@ -28,6 +28,12 @@ const generateRoomCode = () => {
   for (let index = 0; index < 6; index += 1) code += characters[Math.floor(Math.random() * characters.length)]
   return code
 }
+
+const isSQLiteUniqueConstraintError = (error: unknown) => (
+  error instanceof Error
+  && error.message.toLowerCase().includes('sqlite_constraint')
+  && error.message.toLowerCase().includes('unique')
+)
 
 const getRoomState = async (code: string) => {
   const room = await Room.findOne({ where: { code } })
@@ -103,13 +109,21 @@ app.post('/api/rooms', async (req: Request, res: Response) => {
       return
     }
 
-    let code = generateRoomCode()
-    while (await Room.findOne({ where: { code } })) code = generateRoomCode()
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      const code = generateRoomCode()
 
-    await Room.create({ code, hostParticipantId: participantId, status: 'lobby', phase: 'lobby', currentIndex: 0 })
-    await Participant.create({ participantId, roomCode: code, name: hostName.trim(), isHost: true })
+      try {
+        await Room.create({ code, hostParticipantId: participantId, status: 'lobby', phase: 'lobby', currentIndex: 0 })
+        await Participant.create({ participantId, roomCode: code, name: hostName.trim(), isHost: true })
+        res.status(201).json({ code, participantId, isHost: true })
+        return
+      } catch (error) {
+        if (isSQLiteUniqueConstraintError(error)) continue
+        throw error
+      }
+    }
 
-    res.status(201).json({ code, participantId, isHost: true })
+    res.status(500).json({ error: 'Could not allocate a unique room code' })
   } catch (error) {
     console.error(error)
     res.status(500).json({ error: 'Could not create room' })
