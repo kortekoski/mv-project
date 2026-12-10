@@ -1,19 +1,24 @@
-app = "mv-project"
-primary_region = "iad"
+# fly.toml app configuration file generated for mv-project on 2026-12-10T10:55:54Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'mv-project'
+primary_region = 'iad'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  PORT = "3001"
-  DATABASE_PATH = "/app/data/database.sqlite"
+  DATABASE_PATH = '/app/data/database.sqlite'
+  PORT = '3001'
 
 [http_service]
   internal_port = 3001
   force_https = true
+  auto_stop_machines = 'stop'
   auto_start_machines = true
-  auto_stop_machines = true
   min_machines_running = 0
 
 [[vm]]
-  size = "shared-cpu-1x"
+  size = 'shared-cpu-1x'
