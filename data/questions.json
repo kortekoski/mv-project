@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Which place would you visit first?",
+    "choices": ["Tokyo", "Lisbon", "Reykjavik"]
+  },
+  {
+    "text": "Which activity do you prefer on a free afternoon?",
+    "choices": ["Reading", "Hiking", "Cooking"]
+  },
+  {
+    "text": "Which season is your favorite?",
+    "choices": ["Spring", "Summer", "Autumn", "Winter"]
+  },
+  {
+    "text": "Choose a way to travel.",
+    "choices": ["Train", "Plane", "Bike"]
+  },
+  {
+    "text": "Which type of music do you enjoy most?",
+    "choices": ["Rock", "Jazz", "Electronic", "Classical"]
+  },
+  {
+    "text": "Pick a perfect meal.",
+    "choices": ["Pizza", "Sushi", "Tacos"]
+  },
+  {
+    "text": "Where would you rather work?",
+    "choices": ["Office", "Home", "Outdoors"]
+  },
+  {
+    "text": "Choose a fictional superpower.",
+    "choices": ["Flight", "Time travel", "Invisibility"]
+  },
+  {
+    "text": "Which pet would you choose?",
+    "choices": ["Dog", "Cat", "Bird", "Fish"]
+  },
+  {
+    "text": "Pick a time of day.",
+    "choices": ["Morning", "Afternoon", "Evening", "Night"]
+  }
+]
