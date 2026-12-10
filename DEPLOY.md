@@ -36,4 +36,10 @@ Run all commands from the repository root (`/home/mikomi/mv-project`). The root 
    flyctl deploy
    ```
 
+If you previously deployed an image that failed with `GLIBC_2.38 not found` for `sqlite3`, force a clean rebuild:
+
+```bash
+flyctl deploy --no-cache
+```
+
 Set `VITE_API_URL` during the frontend build if the API is hosted separately. With this Dockerfile, the API and frontend share the same origin, so `VITE_API_URL` is optional.
